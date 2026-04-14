@@ -1,7 +1,11 @@
 import { createClient } from '@supabase/supabase-js';
 
-const SUPABASE_URL = 'https://jjoxdbrzwyxulglhfuhf.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impqb3hkYnJ6d3l4dWxnbGhmdWhmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0OTM3MjIsImV4cCI6MjA5MTA2OTcyMn0.bt2vM5st6EYIJaRazJZOgB8w1woY0T_1NqKPqCyU-Kw';
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+  console.warn('Missing Supabase environment variables. Please check your .env file.');
+}
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
